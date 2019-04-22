@@ -1,6 +1,57 @@
 ## Overview  
 
-NPredicateBuilder is a library that allows you to build dynamic queries for Entity Framework that are built to be easily testable, and to reduce boiler plate code in Repositories/DALs. NPredicateBuilder was made to cover the [Pareto Principle](https://en.wikipedia.org/wiki/Pareto_principle) of queries, where most of what needs to be done in an application are simple Where clauses, that may be supplemented by an OrderBy or Paging operation. More complex LINQ to Entities queries may be accomplished by appending more logic to the end of an operation. 
+NPredicateBuilder is a library that allows you to build dynamic queries for Entity Framework that are built to be easily testable, and to reduce boiler plate code in Repositories/DALs. NPredicateBuilder was made to cover the [Pareto Principle](https://en.wikipedia.org/wiki/Pareto_principle) of queries, where most of what needs to be done in an application are simple Where clauses, that may be supplemented by an OrderBy or Paging operation. More complex LINQ to Entities queries may be accomplished by appending more logic to the end of an operation.  
+
+## LINQ to Entities Support
+
+| Return Type       | Supported           |
+| ----------------- | ------------------- |
+| T                 | Yes, with finalizer |
+| Task of T         | Yes                 |
+| IEnumerable of T  | Yes                 |
+| IQueryable of T   | Yes                 |
+| List of T         | Yes                 |
+| Task of List of T | Yes                 |
+| Array of T        | No                  |
+| Dictionary of T   | No                  |
+
+Note: For any operation not supported below, you may still utilize the operation with the IQueryable return type.
+
+| Operation          | Supported |
+| ------------------ | --------- |
+| Select             | No        |
+| Select Many        | No        |
+| Where              | Yes       |
+| Group Join         | No        |
+| Join               | Yes       |
+| All                | No        |
+| Any                | No        |
+| Contains           | No        |
+| DefaultIfEmpty     | No        |
+| Distinct           | No        |
+| Except             | No        |
+| Union              | No        |
+| OrderBy            | Yes       |
+| OrderBy Descending | Yes       |
+| ThenBy             | Yes       |
+| ThenBy Descending  | Yes       |
+| GroupBy            | No        |
+| Aggregate          | No        |
+| Average            | No        |
+| Count              | No        |
+| LongCount          | No        |
+| Max                | No        |
+| Min                | No        |
+| Sum                | No        |
+| Cast               | No        |
+| OfType             | No        |
+| First              | Yes       |
+| First Or Default   | Yes       |
+| Single             | Yes       |
+| Single Or Default  | Yes       |
+| Skip               | Yes       |
+| Take               | Yes       |
+
 
 ## Dependencies  
 
