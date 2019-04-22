@@ -2,11 +2,15 @@
 
 NPredicateBuilder is a library that allows you to build dynamic queries for Entity Framework that are built to be easily testable, and to reduce boiler plate code in Repositories/DALs. NPredicateBuilder was made to cover the [Pareto Principle](https://en.wikipedia.org/wiki/Pareto_principle) of queries, where most of what needs to be done in an application are simple Where clauses, that may be supplemented by an OrderBy or Paging operation. More complex LINQ to Entities queries may be accomplished by appending more logic to the end of an operation.  
 
+## Order of Operations  
+
+NPredicateBuilder follows a simple order of operations by applying all filters first, then applying the ordering if an Order object is supplied, and then a Finalizer if one is supplied. 
+
 ## LINQ to Entities Support
 
 | Return Type       | Supported           |
 | ----------------- | ------------------- |
-| T                 | Yes, with finalizer |
+| T                 | Yes                 |
 | Task of T         | Yes                 |
 | IEnumerable of T  | Yes                 |
 | IQueryable of T   | Yes                 |
