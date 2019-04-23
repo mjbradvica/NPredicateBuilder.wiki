@@ -50,3 +50,41 @@ public class PersonQueries : BaseQuery<Person>
 
 The ```return this;``` allows you to use the query in a Fluent API when constructing a query that contains many clauses. Please note that any expression that you query against must translate to a proper SQL statement. Joins are perfectly legal to go through navigational properties.  
 
+### Creating Queries  
+
+A single query is constructed using a fluent interface to chain individual statements together.  
+
+```csharp
+var query = new PersonQueries().AndWithId(id).AndFirstNameIsBob();
+```
+
+You may even create very specific queries, and then chain them together.
+
+```csharp
+public class NameQueries : BaseQuery<Person>
+{
+     public NameQueries AndFirstNameIsBob()
+     {
+         AddAndCriteria(x => x.FirstName == "Bob");
+         return this;
+     }
+}  
+
+public class AgeQueries : BaseQuery<Person>
+{
+     public PersonQueries OrAgeGreaterThanOrEqualToTwenty()
+     {
+         AddOrCriteria(x => x.Age >= 20);
+         return this;
+     }
+
+     public PersonQueries OrAgeLessThanOrEqualTo(int age)
+     {
+         AddOrCriteria(x => x.Age <= age);
+         return this;
+     }
+}
+
+var query = new NameQueries().AndFirstNameIsBob().And(new AgeQueries().OrAgeGreaterThanOrEqualToTwenty().OrAgeLessThanOrEqualTo(15));
+```
+
