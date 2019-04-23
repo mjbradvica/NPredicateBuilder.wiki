@@ -61,5 +61,15 @@ Note: For any operation not supported below, you may still utilize the operation
 
 Depending on if you are targeting EF6 or EFCore, NPredicateBuilder will have a dependency on which version you are using. NPredicateBuilder also has a dependency on the LinqKit library to allow queries to work properly in Entity Framework, to learn more about LinqKit, you can visit their GitHub page [here](https://github.com/scottksmith95/LINQKit). 
 
-## Installation  
+## Installation
+
+### EF6  
+Install-Package NPredicateBuilder.EF -Version 1.0.2   
+
+### EFCore
+Install-Package NPredicateBuilder.EFCore -Version 1.0.2 
+
+## Usage
+
+NPredicateBuilder has one interface the ```INPredicateBuilder``` that can be injected either into a service or repository, however you see fit. The interface is inherited by a single class ```NPredicateBuilder```.
 
