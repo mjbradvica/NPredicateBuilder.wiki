@@ -71,5 +71,36 @@ Install-Package NPredicateBuilder.EFCore -Version 1.0.2
 
 ## Usage
 
-NPredicateBuilder has one interface the ```INPredicateBuilder``` that can be injected either into a service or repository, however you see fit. The interface is inherited by a single class ```NPredicateBuilder```.
+### Autofac  
+```csharp
+builder.RegisterGeneric(typeof(NPredicateBuilder<>)).As(typeof(INPredicateBuilder<>)).InstancePerDependency();
+```  
 
+### Unity
+```csharp
+container.RegisterType(typeof(INPredicateBuilder<>), typeof(NPredicateBuilder<>), new TransientLifetimeManager());
+```
+
+### Structure Map
+```csharp
+Scan(x =>
+{
+    x.AddAllTypesOf(typeof(INPredicateBuilder<>))
+});
+```
+
+### Lamar
+```csharp
+var container = new Container(x =>
+    {
+        x.For(typeof(INPredicateBuilder<>)).Use(typeof(NPredicateBuilder<>));
+    });
+```
+
+### Castle Windsor
+```csharp
+container
+.Register(Component.For(typeof(INPredicateBuilder<,>))
+.ImplementedBy(typeof(NPredicateBuilder<,>))
+.LifestylePerWebRequest());
+```
