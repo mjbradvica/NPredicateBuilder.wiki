@@ -85,6 +85,10 @@ public class AgeQueries : BaseQuery<Person>
      }
 }
 
-var query = new NameQueries().AndFirstNameIsBob().And(new AgeQueries().OrAgeGreaterThanOrEqualToTwenty().OrAgeLessThanOrEqualTo(15));
+var query = new NameQueries()  
+               .AndFirstNameIsBob()
+               .And(new AgeQueries()
+               .OrAgeGreaterThanOrEqualToTwenty()
+               .OrAgeLessThanOrEqualTo(15));
 ```
 
