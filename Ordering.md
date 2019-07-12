@@ -1,4 +1,4 @@
-## Orderers  
+## Ordering
 
 Orderers are similar to queries in that you derive from the BaseOrder<T> class for each entity.
 
@@ -14,7 +14,7 @@ public class Person
 }
 ```
 
-Your order class will look very similar, and follow the same convention of returning this to enable a fluent api.  
+Your order class will look very similar, and follow the same convention of ```return this;``` to enable a fluent api.  
 
 ```csharp
 public class PersonOrderer : BaseOrder<Person>
@@ -42,5 +42,7 @@ public class PersonOrderer : BaseOrder<Person>
 Creating an orderer follows the same conventions:  
 
 ```csharp
-var order = new PersonOrderer().OrderByFirstName().ThenByAge();
+var order = new PersonOrderer()
+           .OrderByFirstName()
+           .ThenByAge();
 ```
