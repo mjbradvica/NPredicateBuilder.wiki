@@ -69,38 +69,10 @@ Install-Package NPredicateBuilder.EF -Version 2.0.4
 ### EFCore
 Install-Package NPredicateBuilder.EFCore -Version 2.0.4 
 
-## Usage
 
-### Autofac  
-```csharp
-builder.RegisterGeneric(typeof(NPredicateBuilder<>)).As(typeof(INPredicateBuilder<>)).InstancePerDependency();
-```  
 
-### Unity
-```csharp
-container.RegisterType(typeof(INPredicateBuilder<>), typeof(NPredicateBuilder<>), new TransientLifetimeManager());
-```
 
-### Structure Map
-```csharp
-Scan(x =>
-{
-    x.AddAllTypesOf(typeof(INPredicateBuilder<>))
-});
-```
 
-### Lamar
-```csharp
-var container = new Container(x =>
-    {
-        x.For(typeof(INPredicateBuilder<>)).Use(typeof(NPredicateBuilder<>));
-    });
-```
 
-### Castle Windsor
-```csharp
-container
-.Register(Component.For(typeof(INPredicateBuilder<,>))
-.ImplementedBy(typeof(NPredicateBuilder<,>))
-.LifestylePerWebRequest());
-```
+
+
