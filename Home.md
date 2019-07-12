@@ -23,7 +23,7 @@ Note: For any operation not supported below, you may still utilize the operation
 
 | Operation          | Supported |
 | ------------------ | --------- |
-| Select             | No        |
+| Select             | Yes       |
 | Select Many        | No        |
 | Where              | Yes       |
 | Group Join         | No        |
@@ -41,12 +41,12 @@ Note: For any operation not supported below, you may still utilize the operation
 | ThenBy Descending  | Yes       |
 | GroupBy            | No        |
 | Aggregate          | No        |
-| Average            | No        |
-| Count              | No        |
-| LongCount          | No        |
-| Max                | No        |
-| Min                | No        |
-| Sum                | No        |
+| Average            | Yes       |
+| Count              | Yes       |
+| LongCount          | Yes       |
+| Max                | Yes       |
+| Min                | Yes       |
+| Sum                | Yes       |
 | Cast               | No        |
 | OfType             | No        |
 | First              | Yes       |
@@ -64,10 +64,10 @@ Depending on if you are targeting EF6 or EFCore, NPredicateBuilder will have a d
 ## Installation
 
 ### EF6  
-Install-Package NPredicateBuilder.EF -Version 1.0.2   
+Install-Package NPredicateBuilder.EF -Version 2.0.4   
 
 ### EFCore
-Install-Package NPredicateBuilder.EFCore -Version 1.0.2 
+Install-Package NPredicateBuilder.EFCore -Version 2.0.4 
 
 ## Usage
 
