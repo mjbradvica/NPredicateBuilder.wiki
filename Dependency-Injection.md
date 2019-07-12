@@ -16,9 +16,21 @@ container.RegisterType<IPredicateBuilder, PredicateBuilder>();
 ```csharp
 Scan(x =>
 {
-    x.For<DbContext>().Use<Context>().Configure.ContainerScoped();
+    x.For<DbContext>().Use<Context>().ContainerScoped();
     x.For<IPredicateBuilder>().Use<PredicateBuilder>();
 });
 ```
-
+### Lamar
+```csharp
+var container = new Container(x =>
+    {
+        x.For<DbContext>().Use<Context>().Scoped();
+        x.For<IPredicateBuilder>().Use<PredicateBuilder>();
+    });
+```
+### Castle Windsor
+```csharp
+container.Register(Component.For<DbContext>().ImplementedBy<Context>().LifestyleScoped;
+container.Register(Component.For<IPredicateBuilder>().ImplementedBy<PredicateBuilder>();
+```
   
