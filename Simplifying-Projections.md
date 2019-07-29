@@ -1,6 +1,6 @@
 ## Usage  
 
-A projection is the equivalent to a LINQ Select statement, you will create a type of Expression<Func<TIn, TOut>> that will convert from one type to another. Using the same Person class:
+A projection, or Select statement applies a transformation to an IEnumerable<TIn> that will return an IEnumerable<TOut>. Simplifying our query projections is very easy, you will create a type of Expression<Func<TIn, TOut>> that will convert from one type to another. Similar to how we made our Filters and Orders easier to understand testable, and modular, we are now doing the same for projections. Using the same Person class:
 
 ```csharp
 public class Person
@@ -43,6 +43,12 @@ public static class PersonProjections
 We can just pass the projection into the end of a query...
 
 ```csharp
-var query = new NameQueries().AndFirstNameIsBob();
-var result = predicateBuilder.EntitiesList(query, PersonProjections.ToPersonDto());
+var context = new DatabaseContext();
+
+var result = context.People
+                    .NPredicateBuilderWhere(query)
+                    .NPredicateBuilerOrder(order)
+                    .Select(PeopleProjections.ToPeopleDto());
 ```
+
+Note: Just remember that for LINQ-To-Enties, the object you project to must have a public parameterless constructor, and public setters. 
