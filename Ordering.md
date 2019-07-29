@@ -13,6 +13,18 @@ public class Person
      public int Age { get; set; }
 }
 ```
+The four methods available have the same interface as their linq counterparts:
+
+```csharp
+   OrderBy<TKey>(Expression<Func<T, TKey>> orderExpression);
+
+   OrderByDescending<TKey>(Expression<Func<T, TKey>> orderExpression);
+
+   ThenBy<TKey>(Expression<Func<T, TKey>> orderExpression);
+
+   ThenByDescending<TKey>(Expression<Func<T, TKey>> orderExpression);
+```
+
 
 Your order class will look very similar, and follow the same convention of ```return this;``` to enable a fluent api.  
 
