@@ -1,6 +1,6 @@
 ## Usage  
 
-A projection, or Select statement applies a transformation to an IEnumerable<TIn> that will return an IEnumerable<TOut>. Simplifying our query projections is very easy, you will create a type of Expression<Func<TIn, TOut>> that will convert from one type to another. Similar to how we made our Filters and Orders easier to understand testable, and modular, we are now doing the same for projections. Please note that you can simply projections this way without NPredicateBuilder. Using the same Person class:
+A projection, or Select statement applies a transformation to an IEnumerable<TIn> that will return an IEnumerable<TOut>. Simplifying our query projections is very easy, you will create a type of Expression<Func<TIn, TOut>> that will convert from one type to another. Similar to how we made our Filters and Orders easier to understand testable, and modular, we are now doing the same for projections. Please note that you can simplifly projections this way without NPredicateBuilder. Using the same Person class:
 
 ```csharp
 public class Person
