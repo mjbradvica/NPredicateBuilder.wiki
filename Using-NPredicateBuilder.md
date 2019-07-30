@@ -80,7 +80,7 @@ public class PeopleHandler : IPeopleHandler
            var query = new PeopleQueries().AndOverForty().AndFirstNameJim();
            var order = new PeopleOrders().OrderByLastName();
 
-           return _peopleRepository.GetAllPeopleOverTheAgeOfFortyNamedJim(query, order);
+           return _peopleRepository.PeopleSearch(query, order);
       }
 }
 ```
