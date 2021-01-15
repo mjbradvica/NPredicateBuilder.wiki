@@ -1,6 +1,6 @@
 ## Overview
 
-NPredicateBuiler is simple in that after you define any filters and orders you wish to use. There are only two extension methods in the library to call. The NPredicateBuilderWhere method will apply every filter you have added to a query, and the NPredicateBuilderOrder will apply any orders you have added. Since these extension methods just need to be appended to an IQueryable<T> interface, they will work with LINQ To Objects as well as LINQ To Entities. 
+NPredicateBuiler is simple in that after you define any filters and orders you wish to use. There are only two extension methods in the library to call. The NPredicateBuilderEFWhere method will apply every filter you have added to a query, and the NPredicateBuilderEFOrder will apply any orders you have added. Since these extension methods just need to be appended to an IQueryable<T> interface, they will work with LINQ To Objects as well as LINQ To Entities. 
 
 ```csharp
      IQueryable<T> NPredicateBuilderWhere<T>(this IQueryable<T> queryable, BaseQuery<T> baseQuery);
@@ -59,8 +59,8 @@ public class PeopleRepository : IPeopleRepository
      public List<People> PeopleSearch(BaseQuery<People> query, BaseOrder<People> order)
      {
           return _context.People
-                         .NPredicateBuilderWhere(query)
-                         .NPredicateBuilderOrder(order)
+                         .NPredicateBuilderEFWhere(query)
+                         .NPredicateBuilderEFOrder(order)
                          .ToList();
      }
 }
