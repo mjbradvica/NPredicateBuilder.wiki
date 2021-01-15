@@ -37,6 +37,12 @@ public class PersonOrderer : BaseOrder<Person>
           return this;
      }
 
+     public PersonOrderer LastNameDescending()
+     {
+          OrderByDescending(x => x.LastName);
+          return this;
+     }
+
      public PersonOrderer ThenByAge()
      {
           ThenBy(x => x.Age);
