@@ -58,37 +58,31 @@ A single query is constructed using a fluent interface to chain individual state
 var query = new PersonQueries().AndWithId(id).AndFirstNameIsBob();
 ```
 
-You may even create very specific queries, and then chain them together.
+### Advanced Queries
+
+What about queries like...
 
 ```csharp
-public class NameQueries : BaseQuery<Person>
-{
-     public NameQueries AndFirstNameIsBob()
-     {
-         AddAndCriteria(x => x.FirstName == "Bob");
-         return this;
-     }
-}  
-
-public class AgeQueries : BaseQuery<Person>
-{
-     public PersonQueries OrAgeGreaterThanOrEqualToTwenty()
-     {
-         AddOrCriteria(x => x.Age >= 20);
-         return this;
-     }
-
-     public PersonQueries OrAgeLessThanOrEqualTo(int age)
-     {
-         AddOrCriteria(x => x.Age <= age);
-         return this;
-     }
-}
-
-var query = new NameQueries()  
-               .AndFirstNameIsBob()
-               .And(new AgeQueries()
-               .OrAgeGreaterThanOrEqualToTwenty()
-               .OrAgeLessThanOrEqualTo(15));
+var linqQuery = people.Where(x => x.Age >= 5 && x.Name == "Bob" || x.Name == "Stewart").ToList();
 ```
 
+NPredicateBuilder has built in "And" and "Or" methods to allow you to recreate these queries.
+
+```csharp
+var predicateQuery = new PersonQueries()
+                .AndIsOlderThan(5)
+                .AndNameIs("Bob")
+                .Or(new PersonQueries().AndNameIs("Stewart"));
+```
+
+Another example...
+
+```csharp
+var linqQuery = people
+                .Where(x => x.Age < 6 || x.Age > 30)
+                .Where(x => x.Name == "Bob").ToList();
+
+var predicateQuery = new PersonQueries()
+                .OrIsYoungerThan(6).OrIsOlderThan(30)
+                .And(new PersonQueries().AndNameIs("Bob"));
+```
