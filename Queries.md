@@ -1,6 +1,6 @@
 ## Queries  
 
-Queries are constructed from the BaseQuery class. There are the equivalent on a LINQ Where clause and consist of predicates that may be chained together. NPredicateBuilder allows you to test each clause individually. You create a separate class for each ```DBSet<T>``` entity where T is the type you want to query against. 
+Queries are constructed from the BaseQuery class. There are the equivalent to a LINQ Where clause and consist of predicates that may be chained together. NPredicateBuilder allows you to test each clause individually. You create a separate class for each ```DBSet<T>``` entity where T is the type you want to query against. 
 
 ### Example  
 
