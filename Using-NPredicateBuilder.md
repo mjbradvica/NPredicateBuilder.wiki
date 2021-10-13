@@ -3,9 +3,17 @@
 NPredicateBuiler is simple in that after you define any filters and orders you wish to use. There are only two extension methods in the library to call. The NPredicateBuilderEFWhere method will apply every filter you have added to a query, and the NPredicateBuilderEFOrder will apply any orders you have added. Since these extension methods just need to be appended to an IQueryable<T> interface, they will work with LINQ To Objects as well as LINQ To Entities. 
 
 ```csharp
-     IQueryable<T> NPredicateBuilderWhere<T>(this IQueryable<T> queryable, BaseQuery<T> baseQuery);
+     IQueryable<T> NPredicateBuilderEFWhere<T>(this IQueryable<T> queryable, BaseQuery<T> baseQuery);
    
-     IOrderedQueryable<T> NPredicateBuilderOrder<T>(this IQueryable<T> queryable, BaseOrder<T> baseOrder);
+     IOrderedQueryable<T> NPredicateBuilderEFOrder<T>(this IQueryable<T> queryable, BaseOrder<T> baseOrder);
+```
+
+You can also use the IEnumerable versions for in-memory objects...
+
+```csharp
+    IEnumerable<T> NPredicateBuilderWhere<T>(this IEnumerable<T> queryable, BaseQuery<T> baseQuery);
+   
+    IOrderedEnumerable<T> NPredicateBuilderOrder<T>(this IEnumerable<T> queryable, BaseOrder<T> baseOrder);
 ```
 
 ## Applying NPredicateBuilder
