@@ -1,6 +1,6 @@
 ## Ordering
 
-Orderers are similar to queries in that you derive from the BaseOrder<T> class for each entity.
+Orders are constructed from the BaseOrder class. There are the equivalent to a LINQ OrderBy or ThenBy clause and consist of Funcs that may be chained together. NPredicateBuilder allows you to test each clause individually. You create a separate class for each DBSet<T> entity where T is the type you want to order.
 
 ### Example
 
