@@ -42,4 +42,54 @@ public class PersonQueryTests
            Assert.AreEqual(correctName, results.First().FirstName);
      }
 }
+```
 
+Orders are tested the exact same way...
+
+```csharp
+    [TestClass]
+    public class PersonOrderTests
+    {
+        private PersonOrders _order;
+
+        [TestMethod]
+        public void ByName_OrdersCorrectly()
+        {
+            var bob = new Person { Name = "Bob" };
+            var billy = new Person { Name = "Billy" };
+
+            var people = new List<Person>
+            {
+                bob, billy
+            };
+
+            _order = new PersonOrders().ByName();
+
+            var result = people
+                .AsQueryable()
+                .NPredicateBuilderOrder(_order).ToList();
+
+            Assert.AreEqual(billy, result.First());
+        }
+
+        [TestMethod]
+        public void ByAge_OrdersCorrectly()
+        {
+            var billy = new Person { Name = "Billy", Age = 10 };
+            var olderBilly = new Person { Name = "Billy", Age = 14 };
+
+            var people = new List<Person>
+            {
+                olderBilly, billy
+            };
+
+            _order = new PersonOrders().ByName().ThenByAge();
+
+            var result = people
+                .AsQueryable()
+                .NPredicateBuilderOrder(_order).ToList();
+
+            Assert.AreEqual(olderBilly, result.Last());
+        }
+    }
+```
