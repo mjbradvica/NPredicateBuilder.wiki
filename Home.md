@@ -25,11 +25,75 @@ into this...
                 .ToList();
 ```
 
-Even better, you can take every single "Where" and "Order" that is duplicated in your entire application and turn them into a single predicate.
+### Queries and Orders are Declarative
 
-All of these can be easily unit tested individually.
+Your queries are far more descriptive and easier to read with NPredicateBuilder. Being forced to name a method "NameIsNotJoeAndIsOlderThanTenAndIsEligigleOrderedByNameThenAge" is pure insanity. NPredicateBuilder is declarative by nature. Your queries and orders describe themselves in a clear and concise fashion.
 
-And all of this only takes five minutes to learn.
+### Everything is Now Testable
+
+It is near impossible to test EF queries because the DbContext object is almost impossible to mock. The only way around this is to extract every predicate in your application so you can test it individually. NPredicateBuilder performs this behavior by default. Because every single Where and Order clause is separate, testing is easy.
+
+The following demonstrates how to test an Order:
+
+```csharp
+[TestMethod]
+public void ByName_OrdersCorrectly()
+{
+    var bob = new Person { Name = "Bob" };
+    var billy = new Person { Name = "Billy" };
+
+    var people = new List<Person>
+    {
+        bob, billy
+    };
+
+    _order = new PersonOrders().ByName();
+
+    var result = people
+        .AsQueryable()
+        .NPredicateBuilderOrder(_order).ToList();
+
+    Assert.AreEqual(billy, result.First());
+}
+```
+
+### Removes Redundant Data Access Code
+
+You may have seen interfaces littered with methods like this...
+
+```csharp
+public interface IPersonRepository
+{
+    List<People> GetByName(string name);
+    List<People> GetByNameAndAge(string name, int age);
+    List<People> GetByStatusOrAddress(Status status, int zipcode);
+    
+    // There are probably many more methods in this interface all like the ones above.
+}
+```
+
+With NPredicateBuilder, the above can become simply...
+
+```csharp
+public interface IPersonRepository
+{
+    List<People> Search(BaseQuery<Person> query, BaseOrder<Person> order);
+}
+```
+
+### It Plays Nicely with Everything
+
+Because NPredicateBuilder has two extension methods, you can plug it into any LINQ expression.
+
+```csharp
+var predicateBuilder = people
+            .NPredicateBuilderWhere(query)
+            .NPredicateBuilderOrder(order)
+            .GroupBy(x => x.Name)
+            .Skip(10)
+            .Take(100)
+            .ToList();
+```
 
 ## Simplicity
 
