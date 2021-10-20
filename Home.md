@@ -19,6 +19,16 @@ You can turn this:
 into this...
 
 ```csharp
+
+         var query = new PersonQueries
+                .IsNotNamedJoe()
+                .IsOlderThan(10)
+                .IsEligible();
+
+          var order = new PersonOrders
+                .ByName()
+                .ThenByAge();
+
           var predicateBuilder = people
                 .NPredicateBuilderWhere(query)
                 .NPredicateBuilderOrder(order)
