@@ -97,7 +97,7 @@ var predicateBuilder = people
 
 ## Simplicity
 
-NPredicateBuiler is dead simple. There are two bases classes, and two extensions methods to use. That's it. 
+NPredicateBuilder is dead simple. There are two bases classes, and two extensions methods to use. That's it. 
 
 ## Dependencies  
 
