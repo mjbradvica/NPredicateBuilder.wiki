@@ -20,7 +20,7 @@ into this...
 
 ```csharp
 
-         var query = new PersonQueries
+          var query = new PersonQueries
                 .IsNotNamedJoe()
                 .IsOlderThan(10)
                 .IsEligible();
